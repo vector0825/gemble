@@ -1,0 +1,253 @@
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  font-family: "Segoe UI", "Pretendard", sans-serif;
+  background:
+    radial-gradient(circle at top, #1abc9c 0%, #0b3d2e 40%, #06261d 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* =====================
+   LAYOUT
+===================== */
+.layout {
+  display: flex;
+  height: 80vh;
+}
+
+.side {
+  width: 20%;
+  padding: 20px;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.55),
+    rgba(0,0,0,0.35)
+  );
+  backdrop-filter: blur(6px);
+  box-shadow: inset -1px 0 0 rgba(255,255,255,0.05);
+}
+
+.center {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+/* =====================
+   HAND AREA
+===================== */
+.hand {
+  text-align: center;
+}
+
+.title {
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.9;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.cards {
+  display: flex;
+  justify-content: center;
+  margin: 16px;
+}
+
+/* =====================
+   CARD BASE
+===================== */
+.card {
+  width: 100px;
+  height: 145px;
+  margin: 10px;
+  padding: 10px;
+  border-radius: 14px;
+  position: relative;
+  background:
+    linear-gradient(145deg, #ffffff, #f1f1f1);
+  box-shadow:
+    0 18px 30px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.8);
+  transform-style: preserve-3d;
+}
+
+/* 카드 테두리 디테일 */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(0,0,0,0.08);
+  pointer-events: none;
+}
+
+/* =====================
+   CARD COLORS
+===================== */
+.card.red {
+  color: #c0392b;
+}
+
+.card.black {
+  color: #2c3e50;
+}
+
+/* =====================
+   CARD TEXT
+===================== */
+.corner {
+  position: absolute;
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.corner.top {
+  top: 10px;
+  left: 10px;
+}
+
+.corner.bottom {
+  bottom: 10px;
+  right: 10px;
+  transform: rotate(180deg);
+}
+
+.centerSuit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 46px;
+  opacity: 0.85;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.25);
+}
+
+/* =====================
+   CARD BACK
+===================== */
+.card.back {
+  background:
+    linear-gradient(135deg, #2c3e50, #1a252f);
+}
+
+.card.back::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(255,255,255,0.12),
+      rgba(255,255,255,0.12) 8px,
+      rgba(255,255,255,0.04) 8px,
+      rgba(255,255,255,0.04) 16px
+    );
+}
+
+/* =====================
+   ANIMATIONS
+===================== */
+.card.deal {
+  animation: deal 0.35s cubic-bezier(.22,.61,.36,1);
+}
+
+@keyframes deal {
+  from {
+    transform: translateY(-40px) scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.card.flip {
+  animation: flip 0.45s ease-out;
+}
+
+@keyframes flip {
+  from {
+    transform: rotateY(90deg);
+  }
+  to {
+    transform: rotateY(0deg);
+  }
+}
+
+/* 살짝 떠있는 느낌 */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 22px 38px rgba(0,0,0,0.5);
+}
+
+/* =====================
+   UI ELEMENTS
+===================== */
+.sum {
+  margin-top: 6px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.points {
+  font-size: 26px;
+  font-weight: 800;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
+}
+
+.controls {
+  text-align: center;
+  margin-top: 12px;
+}
+
+button {
+  padding: 11px 18px;
+  margin: 6px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 800;
+  cursor: pointer;
+  background:
+    linear-gradient(145deg, #f1c40f, #d4ac0d);
+  box-shadow:
+    0 6px 14px rgba(0,0,0,0.35);
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+/* =====================
+   LOG / RESULT
+===================== */
+.log {
+  font-size: 13px;
+  max-height: 65vh;
+  overflow-y: auto;
+  line-height: 1.5;
+  opacity: 0.9;
+}
+
+.result {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 900;
+  margin-top: 12px;
+  text-shadow: 0 3px 10px rgba(0,0,0,0.5);
+}

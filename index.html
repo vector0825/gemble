@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>Blackjack Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- 좌측 배팅 -->
+  <div class="side left">
+    <h2>보유 포인트</h2>
+    <div id="points" class="points">1,000,000</div>
+
+    <h3>배팅</h3>
+    <div class="bet">
+      <button class="betBtn" data-bet="50000">5만</button>
+      <button class="betBtn" data-bet="100000">10만</button>
+      <button class="betBtn" data-bet="500000">50만</button>
+      <button class="betBtn" data-bet="1000000">100만</button>
+      <button class="betBtn" data-bet="all">올인</button>
+    </div>
+  </div>
+
+  <!-- 중앙 카드 -->
+  <div class="center">
+    <div class="hand dealer">
+      <div class="title">DEALER</div>
+      <div id="dealerCards" class="cards"></div>
+      <div id="dealerSum" class="sum"></div>
+    </div>
+
+    <div class="hand player">
+      <div class="title">PLAYER</div>
+      <div id="playerCards" class="cards"></div>
+      <div id="playerSum" class="sum"></div>
+    </div>
+  </div>
+
+  <!-- 우측 기록 -->
+  <div class="side right">
+    <h2>게임 기록</h2>
+    <div id="log" class="log"></div>
+  </div>
+
+</div>
+
+<div class="controls">
+  <button id="hitBtn" disabled>Hit</button>
+  <button id="standBtn" disabled>Stand</button>
+</div>
+
+<div id="result" class="result"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
